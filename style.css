@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f6f0df;color:#173126}
+header{display:flex;justify-content:space-between;align-items:center;background:#14432f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+nav{display:flex;overflow-x:auto;background:#14432f;padding:0 8px 8px;gap:6px}
+nav button{background:none;color:#f6f0df;white-space:nowrap}
+nav button.on{background:#f6f0df;color:#14432f}
+main{padding:14px;max-width:1100px;margin:auto}
+button,input,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid #c9bf9f;padding:8px 12px;background:#fff;color:#173126}
+button{cursor:pointer;border:0;background:#14432f;color:#fff}
+header button{background:#2a6048}
+button.alt{background:#e8dfc2;color:#14432f}
+button.bad{background:#9c2f23}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:#fff;border-radius:10px;padding:12px}
+.card b{display:block;font-size:1.3rem}
+button.card{color:#173126;text-align:left;border:1px solid #ddd3b4}
+.pos{display:grid;gap:14px}
+@media(min-width:800px){.pos{grid-template-columns:1fr 360px;align-items:start}}
+.cart{background:#fff;padding:14px;border-top:5px solid #14432f;display:grid;gap:8px}
+.line{display:flex;gap:6px;align-items:center}
+.line span{flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+label{display:grid;gap:4px;font-size:.9rem}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:#fff;padding:12px;border-radius:10px;margin-bottom:12px;align-items:end}
+.scroll{overflow-x:auto;background:#fff;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #eee5cc;white-space:nowrap}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:420px;padding:12px;border-radius:8px;background:#14432f;color:#fff;display:none}
+#toast.err{background:#9c2f23}
+#struk{display:none}
+@media print{
+ body{background:#fff;color:#000}
+ header,nav,#toast,.noprint{display:none!important}
+ body.receipt main{display:none}
+ body.receipt #struk{display:block;width:54mm;font:11px monospace}
+ #struk hr{border:0;border-top:1px dashed}
+ #struk div{display:flex;justify-content:space-between}
+ th,td{white-space:normal}
+}
